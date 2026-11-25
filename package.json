@@ -1,0 +1,16 @@
+{
+  "name": "shein-pedidos-app",
+  "version": "1.0.0",
+  "description": "App móvil offline para control de pedidos, clientes, abonos y envíos SHEIN",
+  "scripts": {
+    "build": "rm -rf www && mkdir -p www && cp -r index.html styles.css manifest.json sw.js assets data js www/",
+    "cap:sync": "npm run build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2"
+  }
+}

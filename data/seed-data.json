@@ -1,0 +1,934 @@
+{
+  "version": 1,
+  "sourceFile": "SHEIN (Copiar 2).xlsx",
+  "orders": [
+    {
+      "id": "order_1",
+      "name": "pedido Noviembre",
+      "createdAt": "2026-11-01",
+      "packages": 4,
+      "coupon": 0.0,
+      "cardFee": 0.0,
+      "shippingCharges": [
+        {
+          "id": "ship_1_1",
+          "amount": 8.39,
+          "note": "Importado de Excel"
+        },
+        {
+          "id": "ship_1_2",
+          "amount": 10.72,
+          "note": "Importado de Excel"
+        },
+        {
+          "id": "ship_1_3",
+          "amount": 121.42,
+          "note": "Importado de Excel"
+        },
+        {
+          "id": "ship_1_4",
+          "amount": 11.65,
+          "note": "Importado de Excel"
+        }
+      ],
+      "usedFromCollected": 372.44,
+      "items": [
+        {
+          "id": "item_1_4",
+          "excelRow": 4,
+          "image": "assets/images/o1_r4_image1.png",
+          "description": "",
+          "size": "talla 6Y",
+          "quantity": 1,
+          "sku": "sk260205163923742442415",
+          "saleUnitPrice": 31.0,
+          "client": "angely",
+          "quotedUnitCost": 19.34,
+          "paidTotal": 21.6
+        },
+        {
+          "id": "item_1_5",
+          "excelRow": 5,
+          "image": "assets/images/o1_r5_image2.png",
+          "description": "",
+          "size": "talla 6Y",
+          "quantity": 1,
+          "sku": "sk25061442060073534",
+          "saleUnitPrice": 33.0,
+          "client": "angely",
+          "quotedUnitCost": 20.28,
+          "paidTotal": 22.97
+        },
+        {
+          "id": "item_1_9",
+          "excelRow": 9,
+          "image": "assets/images/o1_r9_image3.png",
+          "description": "Celeste",
+          "size": "11Y",
+          "quantity": 1,
+          "sku": "sk251107115114267228",
+          "saleUnitPrice": 19.0,
+          "client": "adrianis",
+          "quotedUnitCost": 13.2,
+          "paidTotal": 13.89
+        },
+        {
+          "id": "item_1_10",
+          "excelRow": 10,
+          "image": "assets/images/o1_r10_image4.png",
+          "description": "Azul Lavado",
+          "size": "12Y",
+          "quantity": 1,
+          "sku": "sk2310203689371599",
+          "saleUnitPrice": 20.0,
+          "client": "adrianis",
+          "quotedUnitCost": 13.26,
+          "paidTotal": 13.95
+        },
+        {
+          "id": "item_1_11",
+          "excelRow": 11,
+          "image": "assets/images/o1_r11_image5.png",
+          "description": "multicolor",
+          "size": "10Y",
+          "quantity": 1,
+          "sku": "sk260910161331977971848",
+          "saleUnitPrice": 20.0,
+          "client": "adrianis",
+          "quotedUnitCost": 9.48,
+          "paidTotal": 9.97
+        },
+        {
+          "id": "item_1_12",
+          "excelRow": 12,
+          "image": "assets/images/o1_r12_image6.png",
+          "description": "Marron",
+          "size": "EUR 34",
+          "quantity": 1,
+          "sku": "sk260605143905444383779",
+          "saleUnitPrice": 23.0,
+          "client": "adrianis",
+          "quotedUnitCost": 17.61,
+          "paidTotal": 18.49
+        },
+        {
+          "id": "item_1_13",
+          "excelRow": 13,
+          "image": "assets/images/o1_r13_image7.png",
+          "description": "lavado ligero",
+          "size": "11Y",
+          "quantity": 1,
+          "sku": "sk260707155805201926089",
+          "saleUnitPrice": 19.0,
+          "client": "adrianis",
+          "quotedUnitCost": 12.06,
+          "paidTotal": 12.69
+        },
+        {
+          "id": "item_1_14",
+          "excelRow": 14,
+          "image": "assets/images/o1_r14_image8.png",
+          "description": "albaricoque",
+          "size": "10Y",
+          "quantity": 1,
+          "sku": "sk251113598676833039",
+          "saleUnitPrice": 12.0,
+          "client": "adrianis",
+          "quotedUnitCost": 4.75,
+          "paidTotal": 5.0
+        },
+        {
+          "id": "item_1_15",
+          "excelRow": 15,
+          "image": "assets/images/o1_r15_image9.png",
+          "description": "multicolor",
+          "size": "10Y",
+          "quantity": 1,
+          "sku": "sk260810105324144148375",
+          "saleUnitPrice": 26.0,
+          "client": "adrianis",
+          "quotedUnitCost": 13.94,
+          "paidTotal": 14.67
+        },
+        {
+          "id": "item_1_16",
+          "excelRow": 16,
+          "image": "assets/images/o1_r16_image10.png",
+          "description": "blanco",
+          "size": "12Y",
+          "quantity": 1,
+          "sku": "sk251216173871031303063",
+          "saleUnitPrice": 10.0,
+          "client": "adrianis",
+          "quotedUnitCost": 5.32,
+          "paidTotal": 5.58
+        },
+        {
+          "id": "item_1_17",
+          "excelRow": 17,
+          "image": "assets/images/o1_r17_image11.png",
+          "description": "Multicolor",
+          "size": "12Y",
+          "quantity": 1,
+          "sku": "sk261005153509119676291",
+          "saleUnitPrice": 20.0,
+          "client": "adrianis",
+          "quotedUnitCost": 9.29,
+          "paidTotal": 9.78
+        },
+        {
+          "id": "item_1_19",
+          "excelRow": 19,
+          "image": "assets/images/o1_r19_image12.png",
+          "description": "",
+          "size": "talla XS",
+          "quantity": 1,
+          "sku": "sz25031967010465530",
+          "saleUnitPrice": 15.0,
+          "client": "mama",
+          "quotedUnitCost": 9.41,
+          "paidTotal": 10.36
+        },
+        {
+          "id": "item_1_20",
+          "excelRow": 20,
+          "image": "assets/images/o1_r20_image13.png",
+          "description": "",
+          "size": "talla XL",
+          "quantity": 1,
+          "sku": "sz2303132233631800",
+          "saleUnitPrice": 14.0,
+          "client": "mama",
+          "quotedUnitCost": 8.88,
+          "paidTotal": 9.58
+        },
+        {
+          "id": "item_1_21",
+          "excelRow": 21,
+          "image": "assets/images/o1_r21_image14.png",
+          "description": "",
+          "size": "talla XS",
+          "quantity": 1,
+          "sku": "sz2412048937498816",
+          "saleUnitPrice": 19.0,
+          "client": "mama",
+          "quotedUnitCost": 8.51,
+          "paidTotal": 9.33
+        },
+        {
+          "id": "item_1_23",
+          "excelRow": 23,
+          "image": "assets/images/o1_r23_image15.png",
+          "description": "",
+          "size": "",
+          "quantity": 1,
+          "sku": "sh2408133971371554",
+          "saleUnitPrice": 8.0,
+          "client": "ma",
+          "quotedUnitCost": 4.32,
+          "paidTotal": 3.55
+        },
+        {
+          "id": "item_1_24",
+          "excelRow": 24,
+          "image": "assets/images/o1_r24_image16.png",
+          "description": "",
+          "size": "12 piezas",
+          "quantity": 1,
+          "sku": "sk260615171878112190879",
+          "saleUnitPrice": 6.0,
+          "client": "ma",
+          "quotedUnitCost": 1.94,
+          "paidTotal": 1.95
+        },
+        {
+          "id": "item_1_26",
+          "excelRow": 26,
+          "image": "assets/images/o1_r26_image17.png",
+          "description": "rojo",
+          "size": "talla 4Y",
+          "quantity": 1,
+          "sku": "sk2411264974157578",
+          "saleUnitPrice": 17.0,
+          "client": "mami",
+          "quotedUnitCost": 9.37,
+          "paidTotal": 8.65
+        },
+        {
+          "id": "item_1_28",
+          "excelRow": 28,
+          "image": "assets/images/o1_r28_image18.png",
+          "description": "",
+          "size": "EUR24",
+          "quantity": 1,
+          "sku": "sa260713195178867189272",
+          "saleUnitPrice": 21.0,
+          "client": "yuli",
+          "quotedUnitCost": 15.14,
+          "paidTotal": 15.48
+        },
+        {
+          "id": "item_1_29",
+          "excelRow": 29,
+          "image": "assets/images/o1_r29_image19.png",
+          "description": "",
+          "size": "18-24M",
+          "quantity": 1,
+          "sku": "sa260921200736450751852",
+          "saleUnitPrice": 15.0,
+          "client": "yuli",
+          "quotedUnitCost": 7.93,
+          "paidTotal": 7.53
+        },
+        {
+          "id": "item_1_30",
+          "excelRow": 30,
+          "image": "assets/images/o1_r30_image20.png",
+          "description": "",
+          "size": "EUR24",
+          "quantity": 1,
+          "sku": "sa25061090331006222",
+          "saleUnitPrice": 15.0,
+          "client": "yuli",
+          "quotedUnitCost": 9.8,
+          "paidTotal": 8.99
+        },
+        {
+          "id": "item_1_31",
+          "excelRow": 31,
+          "image": "assets/images/o1_r31_image21.png",
+          "description": "",
+          "size": "18-24M",
+          "quantity": 1,
+          "sku": "sa260419144664222563735",
+          "saleUnitPrice": 15.0,
+          "client": "yuli",
+          "quotedUnitCost": 9.12,
+          "paidTotal": 8.07
+        },
+        {
+          "id": "item_1_32",
+          "excelRow": 32,
+          "image": "assets/images/o1_r32_image22.png",
+          "description": "",
+          "size": "EUR25",
+          "quantity": 1,
+          "sku": "sa260621163444547568632",
+          "saleUnitPrice": 17.0,
+          "client": "yuli",
+          "quotedUnitCost": 8.66,
+          "paidTotal": 8.38
+        },
+        {
+          "id": "item_1_33",
+          "excelRow": 33,
+          "image": "assets/images/o1_r33_image23.png",
+          "description": "",
+          "size": "18-24M",
+          "quantity": 1,
+          "sku": "sa25070716322679228",
+          "saleUnitPrice": 20.0,
+          "client": "yuli",
+          "quotedUnitCost": 11.8,
+          "paidTotal": 11.2
+        },
+        {
+          "id": "item_1_34",
+          "excelRow": 34,
+          "image": "assets/images/o1_r34_image24.png",
+          "description": "",
+          "size": "2-3Y",
+          "quantity": 1,
+          "sku": "sa260706220816458667457",
+          "saleUnitPrice": 11.0,
+          "client": "yuli",
+          "quotedUnitCost": 5.09,
+          "paidTotal": 6.35
+        },
+        {
+          "id": "item_1_35",
+          "excelRow": 35,
+          "image": "assets/images/o1_r35_image25.png",
+          "description": "",
+          "size": "2-3Y",
+          "quantity": 1,
+          "sku": "sa260331170053588986930",
+          "saleUnitPrice": 14.0,
+          "client": "yuli",
+          "quotedUnitCost": 8.39,
+          "paidTotal": 7.96
+        },
+        {
+          "id": "item_1_37",
+          "excelRow": 37,
+          "image": "assets/images/o1_r37_image26.png",
+          "description": "",
+          "size": "talla 4Y",
+          "quantity": 1,
+          "sku": "sk25100933925524944",
+          "saleUnitPrice": 29.0,
+          "client": "gabi",
+          "quotedUnitCost": 22.89,
+          "paidTotal": 21.96
+        },
+        {
+          "id": "item_1_38",
+          "excelRow": 38,
+          "image": "assets/images/o1_r38_image27.png",
+          "description": "",
+          "size": "talla 10Y",
+          "quantity": 1,
+          "sku": "sk260420152303751313869",
+          "saleUnitPrice": 18.0,
+          "client": "gabi",
+          "quotedUnitCost": 11.84,
+          "paidTotal": 11.13
+        },
+        {
+          "id": "item_1_39",
+          "excelRow": 39,
+          "image": "assets/images/o1_r39_image28.png",
+          "description": "",
+          "size": "talla 10Y",
+          "quantity": 1,
+          "sku": "sk260401163733166835434",
+          "saleUnitPrice": 8.0,
+          "client": "gabi",
+          "quotedUnitCost": 2.81,
+          "paidTotal": 4.5
+        },
+        {
+          "id": "item_1_40",
+          "excelRow": 40,
+          "image": "assets/images/o1_r40_image29.png",
+          "description": "",
+          "size": "talla 2-3Y",
+          "quantity": 1,
+          "sku": "sa260629182213183953423",
+          "saleUnitPrice": 16.0,
+          "client": "gabi",
+          "quotedUnitCost": 7.3,
+          "paidTotal": 6.65
+        },
+        {
+          "id": "item_1_41",
+          "excelRow": 41,
+          "image": "assets/images/o1_r41_image30.png",
+          "description": "",
+          "size": "talla 10Y",
+          "quantity": 1,
+          "sku": "sk2410294413414014",
+          "saleUnitPrice": 30.0,
+          "client": "gabi",
+          "quotedUnitCost": 23.71,
+          "paidTotal": 23.05
+        },
+        {
+          "id": "item_1_42",
+          "excelRow": 42,
+          "image": "assets/images/o1_r42_image31.png",
+          "description": "VERIFICAR sk260914145926501940508",
+          "size": "talla 10Y",
+          "quantity": 1,
+          "sku": "sk261015163019875150411",
+          "saleUnitPrice": 15.0,
+          "client": "gabi",
+          "quotedUnitCost": 8.28,
+          "paidTotal": 7.98
+        },
+        {
+          "id": "item_1_43",
+          "excelRow": 43,
+          "image": "assets/images/o1_r43_image32.png",
+          "description": "",
+          "size": "color oro",
+          "quantity": 1,
+          "sku": "sj251204950134679878",
+          "saleUnitPrice": 5.0,
+          "client": "gabi",
+          "quotedUnitCost": 2.28,
+          "paidTotal": 1.98
+        },
+        {
+          "id": "item_1_44",
+          "excelRow": 44,
+          "image": "assets/images/o1_r44_image33.png",
+          "description": "",
+          "size": "talla 2-3Y",
+          "quantity": 1,
+          "sku": "sa260614164955281995094",
+          "saleUnitPrice": 20.0,
+          "client": "gabi",
+          "quotedUnitCost": 13.19,
+          "paidTotal": 11.19
+        },
+        {
+          "id": "item_1_45",
+          "excelRow": 45,
+          "image": "assets/images/o1_r45_image34.png",
+          "description": "",
+          "size": "50piezas",
+          "quantity": 2,
+          "sku": "sc261013151084722557084",
+          "saleUnitPrice": 7.0,
+          "client": "gabi",
+          "quotedUnitCost": 3.07,
+          "paidTotal": 5.08
+        },
+        {
+          "id": "item_1_46",
+          "excelRow": 46,
+          "image": "assets/images/o1_r46_image35.png",
+          "description": "",
+          "size": "50Piezas",
+          "quantity": 1,
+          "sku": "sc260530080773853688913",
+          "saleUnitPrice": 6.0,
+          "client": "gabi",
+          "quotedUnitCost": 3.53,
+          "paidTotal": 2.9
+        },
+        {
+          "id": "item_1_48",
+          "excelRow": 48,
+          "image": "assets/images/o1_r48_image36.png",
+          "description": "",
+          "size": "talla 7Y",
+          "quantity": 1,
+          "sku": "sk2412061816642602",
+          "saleUnitPrice": 15.0,
+          "client": "Elimar",
+          "quotedUnitCost": 8.99,
+          "paidTotal": 6.93
+        },
+        {
+          "id": "item_1_49",
+          "excelRow": 49,
+          "image": "assets/images/o1_r49_image37.png",
+          "description": "",
+          "size": "talla 7Y",
+          "quantity": 1,
+          "sku": "sk260429094299788494747",
+          "saleUnitPrice": 13.0,
+          "client": "Elimar",
+          "quotedUnitCost": 6.85,
+          "paidTotal": 8.3
+        }
+      ],
+      "clientPayments": {
+        "angely": [
+          {
+            "id": "pay_1_1_1",
+            "amount": 34.0,
+            "note": "Importado de Excel"
+          }
+        ],
+        "mama": [
+          {
+            "id": "pay_1_2_1",
+            "amount": 16.5,
+            "note": "Importado de Excel"
+          },
+          {
+            "id": "pay_1_2_2",
+            "amount": 10.5,
+            "note": "Importado de Excel"
+          }
+        ],
+        "ma": [
+          {
+            "id": "pay_1_3_1",
+            "amount": 14.0,
+            "note": "Importado de Excel"
+          }
+        ],
+        "mami": [
+          {
+            "id": "pay_1_4_1",
+            "amount": 12.65,
+            "note": "Importado de Excel"
+          }
+        ],
+        "yuli": [
+          {
+            "id": "pay_1_5_1",
+            "amount": 64.0,
+            "note": "Importado de Excel"
+          }
+        ],
+        "gabi": [
+          {
+            "id": "pay_1_6_1",
+            "amount": 74.0,
+            "note": "Importado de Excel"
+          }
+        ],
+        "Elimar": [
+          {
+            "id": "pay_1_7_1",
+            "amount": 15.0,
+            "note": "Importado de Excel"
+          }
+        ],
+        "adrianis": [
+          {
+            "id": "pay_1_8_1",
+            "amount": 84.5,
+            "note": "Importado de Excel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "order_2",
+      "name": "Copia de pedido Noviembre 1",
+      "createdAt": "2026-11-15",
+      "packages": 3,
+      "coupon": 0.0,
+      "cardFee": 0.0,
+      "shippingCharges": [],
+      "usedFromCollected": 128.18,
+      "items": [
+        {
+          "id": "item_2_3",
+          "excelRow": 3,
+          "image": "assets/images/o2_r3_image38.png",
+          "description": "",
+          "size": "3-6M",
+          "quantity": 1,
+          "sku": "sa2404095534612011",
+          "saleUnitPrice": 27.0,
+          "client": "yanitza",
+          "quotedUnitCost": 21.69,
+          "paidTotal": 21.56
+        },
+        {
+          "id": "item_2_4",
+          "excelRow": 4,
+          "image": "assets/images/o2_r4_image39.png",
+          "description": "",
+          "size": "3-6M",
+          "quantity": 1,
+          "sku": "sa25052816283623670",
+          "saleUnitPrice": 12.0,
+          "client": "yanitza",
+          "quotedUnitCost": 7.25,
+          "paidTotal": 5.79
+        },
+        {
+          "id": "item_2_6",
+          "excelRow": 6,
+          "image": "assets/images/o2_r6_image40.png",
+          "description": "",
+          "size": "talla XS",
+          "quantity": 1,
+          "sku": "sz251213142480975738758",
+          "saleUnitPrice": 16.0,
+          "client": "deilys",
+          "quotedUnitCost": 10.72,
+          "paidTotal": 8.95
+        },
+        {
+          "id": "item_2_7",
+          "excelRow": 7,
+          "image": "assets/images/o2_r7_image41.png",
+          "description": "",
+          "size": "talla 13Y",
+          "quantity": 1,
+          "sku": "sk260708135284370120152",
+          "saleUnitPrice": 6.0,
+          "client": "deilys",
+          "quotedUnitCost": 2.56,
+          "paidTotal": 2.11
+        },
+        {
+          "id": "item_2_8",
+          "excelRow": 8,
+          "image": "assets/images/o2_r8_image42.png",
+          "description": "",
+          "size": "talla 7Y",
+          "quantity": 1,
+          "sku": "sk25070449217901965",
+          "saleUnitPrice": 13.0,
+          "client": "deilys",
+          "quotedUnitCost": 6.18,
+          "paidTotal": 5.1
+        },
+        {
+          "id": "item_2_9",
+          "excelRow": 9,
+          "image": "assets/images/o2_r9_image43.png",
+          "description": "",
+          "size": "talla 7Y",
+          "quantity": 1,
+          "sku": "sk260416092727198431909",
+          "saleUnitPrice": 14.0,
+          "client": "deilys",
+          "quotedUnitCost": 6.56,
+          "paidTotal": 5.41
+        },
+        {
+          "id": "item_2_11",
+          "excelRow": 11,
+          "image": "assets/images/o2_r11_image44.png",
+          "description": "",
+          "size": "ZX15-5piezas",
+          "quantity": 1,
+          "sku": "sb260513153619625201283",
+          "saleUnitPrice": 6.0,
+          "client": "kalacha",
+          "quotedUnitCost": 3.23,
+          "paidTotal": 3.43
+        },
+        {
+          "id": "item_2_12",
+          "excelRow": 12,
+          "image": "assets/images/o2_r12_image45.png",
+          "description": "",
+          "size": "talla 5Y",
+          "quantity": 1,
+          "sku": "sk260323165806649471981",
+          "saleUnitPrice": 23.0,
+          "client": "kalacha",
+          "quotedUnitCost": 12.08,
+          "paidTotal": 8.87
+        },
+        {
+          "id": "item_2_14",
+          "excelRow": 14,
+          "image": "assets/images/o2_r14_image46.png",
+          "description": "blanco",
+          "size": "talla 5Y",
+          "quantity": 1,
+          "sku": "sk2311104875104808",
+          "saleUnitPrice": 16.0,
+          "client": "yoha",
+          "quotedUnitCost": 9.51,
+          "paidTotal": 8.9
+        },
+        {
+          "id": "item_2_16",
+          "excelRow": 16,
+          "image": "assets/images/o2_r16_image47.png",
+          "description": "",
+          "size": "talla 11Y",
+          "quantity": 1,
+          "sku": "sk260709153438873173141",
+          "saleUnitPrice": 16.0,
+          "client": "adrianis",
+          "quotedUnitCost": 10.52,
+          "paidTotal": 7.89
+        },
+        {
+          "id": "item_2_17",
+          "excelRow": 17,
+          "image": "assets/images/o2_r17_image48.png",
+          "description": "",
+          "size": "talla 11Y",
+          "quantity": 1,
+          "sku": "sk260309112368351945148",
+          "saleUnitPrice": 19.0,
+          "client": "adrianis",
+          "quotedUnitCost": 10.32,
+          "paidTotal": 7.73
+        },
+        {
+          "id": "item_2_18",
+          "excelRow": 18,
+          "image": "assets/images/o2_r18_image49.png",
+          "description": "",
+          "size": "talla 11Y",
+          "quantity": 1,
+          "sku": "sk260904183404187927183",
+          "saleUnitPrice": 20.0,
+          "client": "adrianis",
+          "quotedUnitCost": 10.19,
+          "paidTotal": 7.07
+        },
+        {
+          "id": "item_2_20",
+          "excelRow": 20,
+          "image": "assets/images/o2_r20_image50.png",
+          "description": "",
+          "size": "talla 12Y",
+          "quantity": 1,
+          "sku": "sk260821175555784795284",
+          "saleUnitPrice": 25.0,
+          "client": "adri",
+          "quotedUnitCost": 12.54,
+          "paidTotal": 9.28
+        },
+        {
+          "id": "item_2_21",
+          "excelRow": 21,
+          "image": "assets/images/o2_r21_image51.png",
+          "description": "",
+          "size": "talla 11Y",
+          "quantity": 1,
+          "sku": "sk260827141389477264112",
+          "saleUnitPrice": 17.0,
+          "client": "adri",
+          "quotedUnitCost": 9.42,
+          "paidTotal": 7.09
+        },
+        {
+          "id": "item_2_22",
+          "excelRow": 22,
+          "image": "assets/images/o2_r22_image52.png",
+          "description": "2 piezas",
+          "size": "",
+          "quantity": 1,
+          "sku": "sk260423091834790376892",
+          "saleUnitPrice": 10.0,
+          "client": "adri",
+          "quotedUnitCost": 5.84,
+          "paidTotal": 6.25
+        },
+        {
+          "id": "item_2_23",
+          "excelRow": 23,
+          "image": "assets/images/o2_r23_image53.png",
+          "description": "Dorado",
+          "size": "",
+          "quantity": 1,
+          "sku": "sk260701201095659200910",
+          "saleUnitPrice": 6.0,
+          "client": "adri",
+          "quotedUnitCost": 2.51,
+          "paidTotal": 1.9
+        },
+        {
+          "id": "item_2_24",
+          "excelRow": 24,
+          "image": "assets/images/o2_r24_image54.png",
+          "description": "",
+          "size": "talla 10Y",
+          "quantity": 1,
+          "sku": "sk260522135247582799650",
+          "saleUnitPrice": 15.0,
+          "client": "adri",
+          "quotedUnitCost": 9.01,
+          "paidTotal": 6.99
+        },
+        {
+          "id": "item_2_26",
+          "excelRow": 26,
+          "image": "assets/images/o2_r26_image55.png",
+          "description": "",
+          "size": "talla 9Y",
+          "quantity": 1,
+          "sku": "sk260728172995085864590",
+          "saleUnitPrice": 18.0,
+          "client": "solanger",
+          "quotedUnitCost": 9.38,
+          "paidTotal": 7.04
+        },
+        {
+          "id": "item_2_27",
+          "excelRow": 27,
+          "image": "assets/images/o2_r27_image56.png",
+          "description": "",
+          "size": "talla 11Y",
+          "quantity": 1,
+          "sku": "sk260522221912714712444",
+          "saleUnitPrice": 18.0,
+          "client": "solanger",
+          "quotedUnitCost": 7.55,
+          "paidTotal": 5.85
+        },
+        {
+          "id": "item_2_29",
+          "excelRow": 29,
+          "image": "assets/images/o2_r29_image57.png",
+          "description": "",
+          "size": "talla 8Y",
+          "quantity": 1,
+          "sku": "",
+          "saleUnitPrice": 12.0,
+          "client": "vicky",
+          "quotedUnitCost": 7.25,
+          "paidTotal": 5.62
+        },
+        {
+          "id": "item_2_30",
+          "excelRow": 30,
+          "image": "assets/images/o2_r30_image57.png",
+          "description": "",
+          "size": "talla 12Y",
+          "quantity": 1,
+          "sku": "",
+          "saleUnitPrice": 12.0,
+          "client": "vicky",
+          "quotedUnitCost": 7.25,
+          "paidTotal": 5.62
+        },
+        {
+          "id": "item_2_32",
+          "excelRow": 32,
+          "image": "assets/images/o2_r32_image58.png",
+          "description": "",
+          "size": "tallaM",
+          "quantity": 1,
+          "sku": "sz260302113195728868058",
+          "saleUnitPrice": 16.0,
+          "client": "geilimar",
+          "quotedUnitCost": 9.0,
+          "paidTotal": 6.97
+        }
+      ],
+      "clientPayments": {
+        "yanitza": [
+          {
+            "id": "pay_2_1_1",
+            "amount": 19.5,
+            "note": "Importado de Excel"
+          }
+        ],
+        "deilys": [
+          {
+            "id": "pay_2_2_1",
+            "amount": 25.0,
+            "note": "Importado de Excel"
+          }
+        ],
+        "kalacha": [
+          {
+            "id": "pay_2_3_1",
+            "amount": 14.5,
+            "note": "Importado de Excel"
+          }
+        ],
+        "yoha": [],
+        "adrianis": [
+          {
+            "id": "pay_2_5_1",
+            "amount": 27.5,
+            "note": "Importado de Excel"
+          }
+        ],
+        "adri": [
+          {
+            "id": "pay_2_6_1",
+            "amount": 36.5,
+            "note": "Importado de Excel"
+          }
+        ],
+        "solanger": [
+          {
+            "id": "pay_2_7_1",
+            "amount": 18.0,
+            "note": "Importado de Excel"
+          }
+        ],
+        "vicky": [],
+        "geilimar": [
+          {
+            "id": "pay_2_9_1",
+            "amount": 8.5,
+            "note": "Importado de Excel"
+          }
+        ]
+      }
+    }
+  ]
+}

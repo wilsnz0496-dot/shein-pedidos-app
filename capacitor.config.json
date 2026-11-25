@@ -1,0 +1,9 @@
+{
+  "appId": "com.shein.pedidos.control",
+  "appName": "Pedidos SHEIN",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}

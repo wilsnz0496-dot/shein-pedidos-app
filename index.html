@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#18181b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Mis Pedidos SHEIN</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon-192.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-badge">S</span>
+          <div>
+            <div class="brand-title">Pedidos SHEIN</div>
+            <div class="brand-sub" id="syncStatus">Guardado local offline</div>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-light" id="btnNewOrderTop" type="button">+ Pedido</button>
+      </div>
+
+      <div class="order-selector-row">
+        <select id="orderSelect" class="order-select" aria-label="Seleccionar pedido"></select>
+        <button class="icon-btn" id="btnQuickExport" title="Exportar pedido a Excel" type="button">📊</button>
+      </div>
+
+      <div class="kpi-strip" id="kpiStrip"></div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+      <!-- TAB 1: ARTICULOS -->
+      <section class="tab-panel active" id="tab-items">
+        <div class="search-bar">
+          <input id="itemSearch" type="search" placeholder="Buscar cliente, SKU, talla o descripción..." />
+        </div>
+        <div class="chip-row" id="clientFilterChips"></div>
+        <div class="list-stack" id="itemsList"></div>
+      </section>
+
+      <!-- TAB 2: CLIENTES (LEYENDA) -->
+      <section class="tab-panel" id="tab-clients">
+        <div class="section-head">
+          <h2>Resumen por Cliente</h2>
+          <span class="muted" id="clientsCountLabel"></span>
+        </div>
+        <div class="list-stack" id="clientsList"></div>
+      </section>
+
+      <!-- TAB 3: ENVIO Y BALANCE -->
+      <section class="tab-panel" id="tab-shipping">
+        <div class="card highlight-card">
+          <div class="card-title-row">
+            <h2>Envío del Pedido</h2>
+            <span class="pill pill-dark" id="shippingPerArtBadge">$0.00 / art.</span>
+          </div>
+          <p class="muted small">
+            Cuando te llegue el monto del envío (días después), agrégalo aquí. Se divide automáticamente entre el total de artículos del pedido.
+          </p>
+          <div class="formula-box" id="shippingFormulaBox"></div>
+
+          <form id="shippingForm" class="inline-form">
+            <input id="shipAmount" type="number" step="0.01" min="0" placeholder="Monto envío ($)" required />
+            <input id="shipNote" type="text" placeholder="Nota (ej. Paquete 1)" />
+            <button class="btn btn-primary" type="submit">Agregar</button>
+          </form>
+
+          <div class="mini-list" id="shippingChargesList"></div>
+        </div>
+
+        <div class="card">
+          <h2>Datos Extra del Pedido</h2>
+          <div class="grid-3">
+            <label class="field">
+              <span>Paquetes</span>
+              <input id="metaPackages" type="number" min="0" step="1" />
+            </label>
+            <label class="field">
+              <span>Cupón ($)</span>
+              <input id="metaCoupon" type="number" min="0" step="0.01" />
+            </label>
+            <label class="field">
+              <span>Comisión ($)</span>
+              <input id="metaCardFee" type="number" min="0" step="0.01" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Balance General</h2>
+          <div class="balance-table" id="balanceTable"></div>
+          <div class="divider"></div>
+          <label class="field">
+            <span>Usé esto de lo primero recogido ($)</span>
+            <input id="metaUsedCollected" type="number" step="0.01" min="0" />
+          </label>
+          <div class="inhand-box" id="inHandBox"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PEDIDOS Y RESPALDOS -->
+      <section class="tab-panel" id="tab-orders">
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Mis Pedidos Mensuales</h2>
+            <button class="btn btn-sm btn-primary" id="btnNewOrderTab" type="button">+ Nuevo</button>
+          </div>
+          <div class="list-stack" id="ordersManageList"></div>
+        </div>
+
+        <div class="card">
+          <h2>Exportar a Excel (.xlsx)</h2>
+          <p class="muted small">Genera un archivo Excel real con fórmulas de venta, costo, envío prorrateado y tabla LEYENDA por cliente.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnExportCurrentXlsx" type="button">Exportar pedido actual</button>
+            <button class="btn btn-outline" id="btnExportAllXlsx" type="button">Exportar todos</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Respaldos (JSON con fotos)</h2>
+          <p class="muted small">Guarda una copia completa de todos tus pedidos, abonos y fotos en un archivo para no perder nada si cambias de celular.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnDownloadBackup" type="button">Descargar respaldo</button>
+            <label class="btn btn-outline file-btn">
+              Restaurar respaldo
+              <input id="inputRestoreBackup" type="file" accept=".json,application/json" hidden />
+            </label>
+          </div>
+          <div class="divider"></div>
+          <button class="btn btn-danger-ghost btn-sm" id="btnResetSeed" type="button">Restaurar datos originales de SHEIN (Copiar 2).xlsx</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="fabAddItem" type="button" aria-label="Agregar artículo">+ Artículo</button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-tab="items" type="button">
+        <span class="nav-ico">🛍️</span>
+        <span>Artículos</span>
+      </button>
+      <button class="nav-item" data-tab="clients" type="button">
+        <span class="nav-ico">👥</span>
+        <span>Clientes</span>
+      </button>
+      <button class="nav-item" data-tab="shipping" type="button">
+        <span class="nav-ico">📦</span>
+        <span>Envío</span>
+      </button>
+      <button class="nav-item" data-tab="orders" type="button">
+        <span class="nav-ico">💾</span>
+        <span>Respaldo</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: ADD / EDIT ITEM -->
+  <div class="modal-backdrop" id="itemModal" hidden>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="itemModalTitle">Nuevo Artículo</h3>
+        <button class="icon-btn" data-close="itemModal" type="button">✕</button>
+      </div>
+      <form id="itemForm" class="modal-body">
+        <input type="hidden" id="itemId" />
+
+        <div class="photo-picker">
+          <div class="photo-preview" id="itemPhotoPreview">Sin foto</div>
+          <div class="photo-actions">
+            <label class="btn btn-sm btn-outline file-btn">
+              📷 Foto / Galería
+              <input id="itemPhotoInput" type="file" accept="image/*" hidden />
+            </label>
+            <button class="btn btn-sm btn-danger-ghost" id="btnClearPhoto" type="button">Quitar</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Cliente *</span>
+            <input id="itemClient" list="clientsDatalist" required placeholder="Ej. angely" />
+            <datalist id="clientsDatalist"></datalist>
+          </label>
+          <label class="field">
+            <span>Cantidad *</span>
+            <input id="itemQty" type="number" min="1" step="1" value="1" required />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Descripción</span>
+            <input id="itemDesc" type="text" placeholder="Ej. Vestido rojo" />
+          </label>
+          <label class="field">
+            <span>Talla</span>
+            <input id="itemSize" type="text" placeholder="Ej. talla M / 10Y" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>SKU</span>
+          <input id="itemSku" type="text" placeholder="Ej. sk2602051639..." />
+        </label>
+
+        <div class="grid-3">
+          <label class="field">
+            <span>Venta u. ($) *</span>
+            <input id="itemSalePrice" type="number" step="0.01" min="0" required placeholder="0.00" />
+          </label>
+          <label class="field">
+            <span>Cotizado u. ($)</span>
+            <input id="itemQuotedCost" type="number" step="0.01" min="0" placeholder="0.00" />
+          </label>
+          <label class="field">
+            <span>Pago real ($)</span>
+            <input id="itemPaidTotal" type="number" step="0.01" min="0" placeholder="0.00" />
+          </label>
+        </div>
+
+        <div class="live-calc-bar" id="itemLiveCalc"></div>
+
+        <div class="modal-footer">
+          <button class="btn btn-danger-ghost" id="btnDeleteItem" type="button" hidden>Eliminar</button>
+          <button class="btn btn-primary btn-grow" type="submit">Guardar Artículo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CLIENT PAYMENTS (ABONOS) -->
+  <div class="modal-backdrop" id="clientModal" hidden>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="clientModalTitle">Cliente</h3>
+        <button class="icon-btn" data-close="clientModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="client-modal-summary" id="clientModalSummary"></div>
+
+        <form id="paymentForm" class="inline-form">
+          <input id="payAmount" type="number" step="0.01" min="0.01" placeholder="Monto abono ($)" required />
+          <input id="payNote" type="text" placeholder="Nota (opcional)" />
+          <button class="btn btn-primary" type="submit">Abonar</button>
+        </form>
+
+        <div class="mini-list" id="clientPaymentsList"></div>
+
+        <div class="modal-footer">
+          <button class="btn btn-outline btn-grow" id="btnCopyWhatsApp" type="button">📋 Copiar cobro WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW ORDER -->
+  <div class="modal-backdrop" id="orderModal" hidden>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Nuevo Pedido</h3>
+        <button class="icon-btn" data-close="orderModal" type="button">✕</button>
+      </div>
+      <form id="orderForm" class="modal-body">
+        <label class="field">
+          <span>Nombre del pedido *</span>
+          <input id="newOrderName" type="text" required placeholder="Ej. Pedido Diciembre" />
+        </label>
+        <label class="field">
+          <span>Paquetes estimados</span>
+          <input id="newOrderPackages" type="number" min="0" step="1" value="1" />
+        </label>
+        <div class="modal-footer">
+          <button class="btn btn-primary btn-grow" type="submit">Crear Pedido</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: IMAGE PREVIEW -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="Vista previa del artículo" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data/seed-data.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/xlsx-export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
