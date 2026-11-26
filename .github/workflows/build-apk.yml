@@ -28,10 +28,12 @@ jobs:
           npm install
           npm run build
 
-      - name: Generate Android project and build Debug APK
+      - name: Generate Android project, icons, and Debug APK
         run: |
           npx cap add android
           npx cap sync android
+          python3 -m pip install pillow || true
+          python3 scripts/gen_icons.py --android || true
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug

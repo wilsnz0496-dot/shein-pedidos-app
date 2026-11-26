@@ -54,7 +54,26 @@
       version: 1,
       activeOrderId: orders[0] ? orders[0].id : null,
       orders,
+      settings: {
+        storeName: "La Tiendita de Mima",
+        storeLogo: "",
+      },
       updatedAt: new Date().toISOString(),
+    };
+  }
+
+  function normalizeState(raw) {
+    const incoming = raw && raw.settings ? raw.settings : {};
+    const storeName = (!incoming.storeName || incoming.storeName === "Pedidos SHEIN")
+      ? "La Tiendita de Mima"
+      : incoming.storeName;
+    const settings = {
+      storeName,
+      storeLogo: incoming.storeLogo || "",
+    };
+    return {
+      ...raw,
+      settings,
     };
   }
 
@@ -62,12 +81,12 @@
     try {
       const saved = await idbGet(STATE_KEY);
       if (saved && Array.isArray(saved.orders)) {
-        return saved;
+        return normalizeState(saved);
       }
     } catch (_err) {
       try {
         const raw = global.localStorage.getItem(LS_FALLBACK_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) return normalizeState(JSON.parse(raw));
       } catch (_e2) {}
     }
 
@@ -77,11 +96,11 @@
   }
 
   async function saveState(state) {
-    const payload = {
+    const payload = normalizeState({
       ...state,
       version: 1,
       updatedAt: new Date().toISOString(),
-    };
+    });
     try {
       await idbSet(STATE_KEY, payload);
     } catch (_err) {

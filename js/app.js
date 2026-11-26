@@ -3,6 +3,7 @@
 
   const Calc = window.SheinCalc;
   const DB = window.SheinDB;
+  const Invoice = window.SheinInvoice;
   const Xlsx = window.SheinXlsxExport;
 
   const state = {
@@ -12,6 +13,7 @@
     searchQuery: "",
     editingImage: "",
     activeClientKey: null,
+    currentInvoice: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -35,7 +37,18 @@
     $("syncStatus").textContent = "Guardado offline · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 
+  function renderBrandSettings() {
+    const settings = state.data.settings || { storeName: "La Tiendita de Mima", storeLogo: "" };
+    const logoSrc = settings.storeLogo || "assets/app-logo.png";
+    const storeName = settings.storeName || "La Tiendita de Mima";
+    $("appBrandLogo").src = logoSrc;
+    $("appBrandTitle").textContent = storeName;
+    $("settingLogoPreview").src = logoSrc;
+    $("settingStoreName").value = storeName;
+  }
+
   function renderAll() {
+    renderBrandSettings();
     renderOrderSelector();
     renderKpis();
     renderItemsTab();
@@ -173,7 +186,8 @@
           </div>
           <div class="client-actions">
             <button class="btn btn-sm btn-primary" data-client-pay="${esc(c.key)}" type="button">💵 Abonos (${c.payments.length})</button>
-            <button class="btn btn-sm btn-outline" data-client-items="${esc(c.key)}" type="button">🛍️ Ver artículos</button>
+            <button class="btn btn-sm btn-primary" data-client-invoice="${esc(c.key)}" type="button">🧾 Factura</button>
+            <button class="btn btn-sm btn-outline" data-client-items="${esc(c.key)}" type="button">🛍️ Artículos</button>
             <button class="btn btn-sm btn-outline" data-client-wa="${esc(c.key)}" type="button">📋 Cobro</button>
           </div>
         </article>
@@ -322,6 +336,26 @@
       : `<div class="muted small">Este cliente aún no tiene abonos registrados.</div>`;
 
     $("clientModal").hidden = false;
+  }
+
+  async function openInvoiceModal(clientKey) {
+    const order = getActiveOrder();
+    if (!order) return;
+    const { clients } = Calc.computeOrderMetrics(order);
+    const client = clients.find((c) => c.key === clientKey);
+    if (!client) return;
+
+    showToast("Generando factura...");
+    const assets = await Invoice.buildInvoiceAssets(order, client, state.data.settings);
+    state.currentInvoice = {
+      order,
+      client,
+      singleCanvas: assets.singleCanvas,
+      pdfCanvases: assets.pdfCanvases,
+    };
+    $("invoiceModalTitle").textContent = `Factura · ${client.name}`;
+    $("invoicePreviewImg").src = assets.singleCanvas.toDataURL("image/png");
+    $("invoiceModal").hidden = false;
   }
 
   function formatWhatsAppReceipt(order, client) {
@@ -489,6 +523,11 @@
         openClientModal(payBtn.dataset.clientPay);
         return;
       }
+      const invBtn = e.target.closest("[data-client-invoice]");
+      if (invBtn) {
+        openInvoiceModal(invBtn.dataset.clientInvoice);
+        return;
+      }
       const itemsBtn = e.target.closest("[data-client-items]");
       if (itemsBtn) {
         state.clientFilter = itemsBtn.dataset.clientItems;
@@ -563,6 +602,89 @@
         () => showToast("Resumen copiado para WhatsApp"),
         () => showToast("Copia manual requerida")
       );
+    });
+
+    $("btnOpenClientInvoice").addEventListener("click", () => {
+      if (!state.activeClientKey) return;
+      $("clientModal").hidden = true;
+      openInvoiceModal(state.activeClientKey);
+    });
+
+    const getInvoiceBaseName = () => {
+      if (!state.currentInvoice) return "factura";
+      const cName = state.currentInvoice.client.name.replace(/\s+/g, "_");
+      const oName = state.currentInvoice.order.name.replace(/\s+/g, "_");
+      return `Factura_${cName}_${oName}`;
+    };
+
+    $("btnDownloadInvoicePng").addEventListener("click", async () => {
+      if (!state.currentInvoice) return;
+      const blob = await Invoice.canvasToBlob(state.currentInvoice.singleCanvas, "image/png");
+      downloadBlob(blob, `${getInvoiceBaseName()}.png`);
+      showToast("Factura PNG descargada");
+    });
+
+    $("btnDownloadInvoiceJpg").addEventListener("click", async () => {
+      if (!state.currentInvoice) return;
+      const blob = await Invoice.canvasToBlob(state.currentInvoice.singleCanvas, "image/jpeg", 0.92);
+      downloadBlob(blob, `${getInvoiceBaseName()}.jpg`);
+      showToast("Factura JPEG descargada");
+    });
+
+    $("btnDownloadInvoicePdf").addEventListener("click", () => {
+      if (!state.currentInvoice) return;
+      const blob = Invoice.canvasesToPdfBlob(state.currentInvoice.pdfCanvases);
+      downloadBlob(blob, `${getInvoiceBaseName()}.pdf`);
+      showToast("Factura PDF descargada");
+    });
+
+    $("btnShareInvoice").addEventListener("click", async () => {
+      if (!state.currentInvoice) return;
+      const blob = await Invoice.canvasToBlob(state.currentInvoice.singleCanvas, "image/png");
+      const file = new File([blob], `${getInvoiceBaseName()}.png`, { type: "image/png" });
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: `Factura ${state.currentInvoice.client.name}`,
+            text: `Resumen de tu pedido ${state.currentInvoice.order.name}`,
+          });
+          return;
+        } catch (_err) {}
+      }
+      downloadBlob(blob, `${getInvoiceBaseName()}.png`);
+      showToast("Imagen PNG descargada para enviar");
+    });
+
+    // Store Logo & Name settings
+    $("inputStoreLogo").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await DB.compressImageFile(file, 512, 0.9);
+        state.data.settings = { ...(state.data.settings || {}), storeLogo: dataUrl };
+        await persist();
+        renderBrandSettings();
+        showToast("Imagen de la app actualizada");
+      } catch (_err) {
+        showToast("No se pudo cargar la imagen");
+      }
+      e.target.value = "";
+    });
+
+    $("btnResetLogo").addEventListener("click", async () => {
+      state.data.settings = { ...(state.data.settings || {}), storeLogo: "" };
+      await persist();
+      renderBrandSettings();
+      showToast("Imagen predeterminada restaurada");
+    });
+
+    $("settingStoreName").addEventListener("change", async (e) => {
+      const val = e.target.value.trim() || "La Tiendita de Mima";
+      state.data.settings = { ...(state.data.settings || {}), storeName: val };
+      await persist();
+      renderBrandSettings();
+      showToast("Nombre actualizado");
     });
 
     // Shipping & Balance

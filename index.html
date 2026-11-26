@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#18181b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Mis Pedidos SHEIN</title>
+  <title>La Tiendita de Mima</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon-192.svg" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,9 +17,9 @@
     <header class="topbar">
       <div class="topbar-row">
         <div class="brand">
-          <span class="brand-badge">S</span>
+          <img id="appBrandLogo" class="brand-logo" src="assets/app-logo.png" alt="Logo" />
           <div>
-            <div class="brand-title">Pedidos SHEIN</div>
+            <div class="brand-title" id="appBrandTitle">La Tiendita de Mima</div>
             <div class="brand-sub" id="syncStatus">Guardado local offline</div>
           </div>
         </div>
@@ -106,6 +107,25 @@
 
       <!-- TAB 4: PEDIDOS Y RESPALDOS -->
       <section class="tab-panel" id="tab-orders">
+        <div class="card">
+          <h2>Imagen y Nombre de la App</h2>
+          <p class="muted small">Se muestran en la cabecera de la app y en tus facturas PDF / PNG / JPEG.</p>
+          <div class="logo-settings-row">
+            <img id="settingLogoPreview" class="brand-logo-lg" src="assets/app-logo.png" alt="Logo de tienda" />
+            <div class="photo-actions">
+              <label class="btn btn-sm btn-outline file-btn">
+                🖼️ Cambiar imagen
+                <input id="inputStoreLogo" type="file" accept="image/*" hidden />
+              </label>
+              <button class="btn btn-sm btn-danger-ghost" id="btnResetLogo" type="button">Restaurar</button>
+            </div>
+          </div>
+          <label class="field" style="margin-top:10px; margin-bottom:0;">
+            <span>Nombre en cabecera y facturas</span>
+            <input id="settingStoreName" type="text" placeholder="Ej. Pedidos SHEIN" />
+          </label>
+        </div>
+
         <div class="card">
           <div class="card-title-row">
             <h2>Mis Pedidos Mensuales</h2>
@@ -256,7 +276,29 @@
         <div class="mini-list" id="clientPaymentsList"></div>
 
         <div class="modal-footer">
-          <button class="btn btn-outline btn-grow" id="btnCopyWhatsApp" type="button">📋 Copiar cobro WhatsApp</button>
+          <button class="btn btn-outline btn-grow" id="btnCopyWhatsApp" type="button">📋 Cobro WhatsApp</button>
+          <button class="btn btn-primary btn-grow" id="btnOpenClientInvoice" type="button">🧾 Factura PDF/IMG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CLIENT INVOICE (PNG / JPEG / PDF) -->
+  <div class="modal-backdrop" id="invoiceModal" hidden>
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-head">
+        <h3 id="invoiceModalTitle">Factura del Cliente</h3>
+        <button class="icon-btn" data-close="invoiceModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="invoice-preview-wrap">
+          <img id="invoicePreviewImg" class="invoice-preview-img" src="" alt="Vista previa de factura" />
+        </div>
+        <div class="invoice-actions-grid">
+          <button class="btn btn-primary" id="btnDownloadInvoicePdf" type="button">📄 Descargar PDF</button>
+          <button class="btn btn-outline" id="btnDownloadInvoicePng" type="button">🖼️ PNG</button>
+          <button class="btn btn-outline" id="btnDownloadInvoiceJpg" type="button">🖼️ JPEG</button>
+          <button class="btn btn-primary" id="btnShareInvoice" type="button">📤 Compartir</button>
         </div>
       </div>
     </div>
@@ -298,6 +340,7 @@
   <script src="data/seed-data.js"></script>
   <script src="js/calc.js"></script>
   <script src="js/db.js"></script>
+  <script src="js/invoice.js"></script>
   <script src="js/xlsx-export.js"></script>
   <script src="js/app.js"></script>
 </body>

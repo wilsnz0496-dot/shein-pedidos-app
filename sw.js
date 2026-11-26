@@ -1,4 +1,4 @@
-const CACHE_NAME = "shein-pedidos-v1";
+const CACHE_NAME = "shein-pedidos-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,10 +7,12 @@ const CORE_ASSETS = [
   "./data/seed-data.js",
   "./js/calc.js",
   "./js/db.js",
+  "./js/invoice.js",
   "./js/xlsx-export.js",
   "./js/app.js",
-  "./assets/icon-192.svg",
-  "./assets/icon-512.svg"
+  "./assets/app-logo.png",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
